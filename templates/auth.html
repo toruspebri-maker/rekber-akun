@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ 'Daftar Akun' if mode == 'register' else 'Masuk' }} · AUREUM ESCROW</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.12), transparent 45%),
+        linear-gradient(160deg, #070b14 0%, #0d1322 55%, #090e1a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(18, 25, 43, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      padding: 28px 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f3d27a;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 999px;
+      background: linear-gradient(135deg, #f3d27a, #c89b2b);
+      box-shadow: 0 0 12px rgba(243, 210, 122, 0.75);
+    }
+    h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    p.sub {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(8, 13, 24, 0.85);
+      color: #f8fafc;
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    input:focus {
+      outline: none;
+      border-color: #e5be58;
+      box-shadow: 0 0 0 3px rgba(229, 190, 88, 0.18);
+    }
+    button {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f0cb69 0%, #c89728 100%);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(200, 151, 40, 0.28);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+    button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .flash {
+      padding: 11px 13px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .flash.error { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.45); color: #fca5a5; }
+    .flash.success { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .switch {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .switch a { color: #f3d27a; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand"><span class="dot"></span>AUREUM ESCROW · DIGITAL ASSETS</div>
+    <h2>{{ 'Buat Akun Baru' if mode == 'register' else 'Selamat Datang Kembali' }}</h2>
+    <p class="sub">Platform rekber jual beli akun digital terstruktur dengan pembayaran otomatis.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="flash {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      {% if mode == 'register' %}
+        <label>Username</label>
+        <input type="text" name="username" required placeholder="contoh: creator_pro" />
+        <label>Email</label>
+        <input type="email" name="email" required placeholder="nama@email.com" />
+        <label>Kata Sandi</label>
+        <input type="password" name="password" required placeholder="Minimal 6 karakter" />
+        <button type="submit">Daftar Akun</button>
+      {% else %}
+        <label>Username atau Email</label>
+        <input type="text" name="identifier" required placeholder="Masukkan username atau email" />
+        <label>Kata Sandi</label>
+        <input type="password" name="password" required placeholder="Masukkan kata sandi" />
+        <button type="submit">Masuk ke Dashboard</button>
+      {% endif %}
+    </form>
+
+    <div class="switch">
+      {% if mode == 'register' %}
+        Sudah punya akun? <a href="{{ url_for('login') }}">Masuk di sini</a>
+      {% else %}
+        Belum punya akun? <a href="{{ url_for('register') }}">Daftar sekarang</a>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
