@@ -3,159 +3,169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel Admin · AUREUM ESCROW</title>
+  <title>Panel Admin — Rekber Akun</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.15), transparent 40%),
-        radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.11), transparent 42%),
-        linear-gradient(165deg, #070b14 0%, #0d1322 55%, #090e1a 100%);
-      color: #f8fafc;
-      padding: 18px 16px 40px;
-      max-width: 840px;
-      margin-inline: auto;
-      min-height: 100vh;
-    }
-    .back { display: inline-block; margin-bottom: 14px; color: #f3d27a; text-decoration: none; font-size: 13px; font-weight: 700; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .stat {
-      background: linear-gradient(145deg, rgba(22, 31, 53, 0.95), rgba(14, 20, 35, 0.95));
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 16px;
-      padding: 15px;
-      font-size: 12px;
-      color: #94a3b8;
-    }
-    .stat strong { display: block; font-size: 18px; margin-top: 6px; color: #f5d378; }
-    .card {
-      background: rgba(18, 25, 43, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-    h3 { margin: 0 0 12px; font-size: 16px; }
-    label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; }
-    input {
-      width: 100%;
-      padding: 11px 13px;
-      margin-bottom: 12px;
-      border-radius: 11px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(8, 13, 24, 0.88);
-      color: #f8fafc;
-      font-size: 14px;
-    }
-    .tx {
-      background: rgba(9, 14, 26, 0.86);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 10px;
-      font-size: 13px;
-    }
-    .tx-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 6px; }
-    .badge {
-      background: rgba(243, 210, 122, 0.14);
-      color: #f5d378;
-      border: 1px solid rgba(243, 210, 122, 0.35);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-    }
-    button { padding: 10px 14px; border: none; border-radius: 11px; font-weight: 800; font-size: 13px; cursor: pointer; margin-right: 6px; margin-top: 6px; }
-    .btn-gold { background: linear-gradient(135deg, #f0cb69 0%, #c89728 100%); color: #090d16; width: 100%; }
-    .btn-green { background: linear-gradient(135deg, #34d399 0%, #059669 100%); color: #05130d; }
-    .btn-blue { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #06101c; }
-    .flash { padding: 11px 14px; border-radius: 12px; margin-bottom: 14px; font-size: 13px; }
-    .flash.success { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; }
-    .flash.error { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.45); color: #fca5a5; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #e2e8f0; }
+    nav { background: #1e293b; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+    .brand { font-weight: 700; font-size: 18px; color: #38bdf8; }
+    nav a { color: #cbd5e1; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; background: #0f172a; }
+    .container { max-width: 1080px; margin: 24px auto; padding: 0 16px; }
+    .flash { padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+    .flash.success { background: #064e3b; color: #a7f3d0; border: 1px solid #10b981; }
+    .flash.error { background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    @media (max-width: 820px) { .stats { grid-template-columns: 1fr 1fr; } }
+    .stat { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
+    .stat .num { font-size: 20px; font-weight: 700; color: #38bdf8; margin-top: 6px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    h3 { margin-top: 0; }
+    input, select { padding: 8px 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 13px; }
+    button { background: #0284c7; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 12px; }
+    .btn-green { background: #059669; }
+    .btn-red { background: #dc2626; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #334155; }
+    th { color: #94a3b8; }
+    .inline-form { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    a.code-link { color: #38bdf8; font-weight: 700; text-decoration: none; }
   </style>
 </head>
 <body>
-  <a class="back" href="{{ url_for('dashboard') }}">← Kembali ke Dashboard</a>
+  <nav>
+    <div class="brand">PANEL ADMIN REKBER</div>
+    <a href="{{ url_for('dashboard') }}">&larr; Dashboard</a>
+  </nav>
 
-  {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-      {% for cat, msg in messages %}
-        <div class="flash {{ cat }}">{{ msg }}</div>
-      {% endfor %}
-    {% endif %}
-  {% endwith %}
-
-  <div class="grid">
-    <div class="stat">Saldo Fee Admin Tersedia<strong>{{ available_fee | rp }}</strong></div>
-    <div class="stat">Total Fee Admin Terkumpul<strong style="color:#e2e8f0;">{{ total_earned | rp }}</strong></div>
-    <div class="stat">Sudah Ditarik ke DANA<strong style="color:#6ee7b7;">{{ total_withdrawn | rp }}</strong></div>
-    <div class="stat">Transaksi Sengketa<strong style="color:#fca5a5;">{{ dispute_count }}</strong></div>
-  </div>
-
-  <div class="card">
-    <h3>Tarik Fee Admin ke DANA ({{ admin_dana_number }})</h3>
-    <form method="POST">
-      <input type="hidden" name="action_type" value="withdraw_fee" />
-      <label>Nominal Penarikan (Rp)</label>
-      <input type="number" name="withdraw_amount" min="1" step="500" required placeholder="Contoh: 50000" />
-      <label>Catatan Penarikan (opsional)</label>
-      <input type="text" name="withdraw_notes" placeholder="Contoh: Tarik mingguan ke DANA" />
-      <button class="btn-gold" type="submit">Catat Tarik Fee ke DANA {{ admin_dana_number }}</button>
-    </form>
-
-    {% if withdrawals %}
-      <div style="margin-top:14px;">
-        <div style="font-size:12px; color:#94a3b8; margin-bottom:8px; font-weight:700;">Riwayat Penarikan Fee Admin</div>
-        {% for w in withdrawals %}
-          <div class="tx" style="margin-bottom:8px;">
-            <div class="tx-head">
-              <span>{{ w['amount'] | rp }} ➔ DANA {{ w['dana_number'] }}</span>
-              <span class="badge">{{ w['created_at'] }}</span>
-            </div>
-            <div style="color:#94a3b8; font-size:12px;">{{ w['notes'] }}</div>
-          </div>
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="flash {{ cat }}">{{ msg }}</div>
         {% endfor %}
-      </div>
-    {% endif %}
-  </div>
+      {% endif %}
+    {% endwith %}
 
-  <div class="card">
-    <h3>Semua Transaksi Platform</h3>
-    {% for t in txs %}
-      <div class="tx">
-        <div class="tx-head">
-          <span>{{ t['code'] }} · {{ t['account_type'] }} (oleh {{ t['creator_username'] }})</span>
-          <span class="badge">{{ t['status'] }}</span>
-        </div>
-        <div>{{ t['account_title'] }} — Harga {{ t['amount'] | rp }} | Fee {{ t['admin_fee'] | rp }} | {{ t['payment_method'] }}</div>
-        {% if t['payment_ref'] %}
-          <div style="color:#94a3b8; font-size:12px; margin-top:4px;">Ref: {{ t['payment_ref'] }}</div>
-        {% endif %}
-        {% if t['dispute_reason'] %}
-          <div style="color:#fca5a5; margin-top:6px;">Sengketa: {{ t['dispute_reason'] }}</div>
-        {% endif %}
-        {% if t['status'] == 'MENUNGGU_BAYAR' %}
-          <form method="POST" style="display:inline;">
-            <input type="hidden" name="tx_id" value="{{ t['id'] }}" />
-            <input type="hidden" name="resolution" value="confirm_paid" />
-            <button class="btn-blue" type="submit">Otorisasi Dana Masuk (DANA_DITAHAN)</button>
-          </form>
-        {% endif %}
-        {% if t['status'] == 'SENGKETA' %}
-          <form method="POST" style="display:inline;">
-            <input type="hidden" name="tx_id" value="{{ t['id'] }}" />
-            <input type="hidden" name="resolution" value="resolve_complete" />
-            <button class="btn-green" type="submit">Selesaikan (SELESAI)</button>
-          </form>
-          <form method="POST" style="display:inline;">
-            <input type="hidden" name="tx_id" value="{{ t['id'] }}" />
-            <input type="hidden" name="resolution" value="back_to_escrow" />
-            <button class="btn-blue" type="submit">Kembalikan ke DANA_DITAHAN</button>
-          </form>
-        {% endif %}
+    <div class="stats">
+      <div class="stat">
+        <div style="font-size:12px; color:#94a3b8;">Total Fee Masuk</div>
+        <div class="num">{{ total_earned | rp }}</div>
       </div>
-    {% endfor %}
+      <div class="stat">
+        <div style="font-size:12px; color:#94a3b8;">Total Fee Ditarik</div>
+        <div class="num">{{ total_withdrawn | rp }}</div>
+      </div>
+      <div class="stat">
+        <div style="font-size:12px; color:#94a3b8;">Saldo Fee Tersedia</div>
+        <div class="num">{{ available_fee | rp }}</div>
+      </div>
+      <div class="stat">
+        <div style="font-size:12px; color:#94a3b8;">Sengketa Aktif</div>
+        <div class="num">{{ dispute_count }}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Tarik Saldo Fee Admin ke DANA ({{ admin_dana_number }})</h3>
+      <form method="POST" class="inline-form">
+        <input type="hidden" name="action_type" value="withdraw_fee" />
+        <input type="number" name="withdraw_amount" min="1000" step="500" placeholder="Nominal tarik fee (Rp)" required />
+        <input type="text" name="withdraw_notes" placeholder="Catatan penarikan" />
+        <button class="btn-green" type="submit">Catat Penarikan Fee</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Antrean Konfirmasi Isi Saldo Pengguna</h3>
+      {% if pending_topups %}
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Pengguna</th>
+              <th>Nominal</th>
+              <th>Bukti</th>
+              <th>Catatan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for tp in pending_topups %}
+              <tr>
+                <td>#{{ tp['id'] }}</td>
+                <td>{{ tp['username'] }}</td>
+                <td><strong>{{ tp['amount'] | rp }}</strong></td>
+                <td>
+                  {% if tp['proof_file'] %}
+                    <a class="code-link" href="{{ url_for('uploaded_file', filename=tp['proof_file']) }}" target="_blank">Lihat Bukti</a>
+                  {% else %}
+                    -
+                  {% endif %}
+                </td>
+                <td>{{ tp['notes'] }}</td>
+                <td>
+                  <div class="inline-form">
+                    <form method="POST">
+                      <input type="hidden" name="action_type" value="approve_topup" />
+                      <input type="hidden" name="topup_id" value="{{ tp['id'] }}" />
+                      <button class="btn-green" type="submit">Setujui</button>
+                    </form>
+                    <form method="POST">
+                      <input type="hidden" name="action_type" value="reject_topup" />
+                      <input type="hidden" name="topup_id" value="{{ tp['id'] }}" />
+                      <button class="btn-red" type="submit">Tolak</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p style="color:#94a3b8; font-size:14px;">Tidak ada pengajuan isi saldo yang menunggu konfirmasi.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h3>Semua Transaksi</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Pembuat</th>
+            <th>Akun</th>
+            <th>Pokok</th>
+            <th>Fee Admin</th>
+            <th>Status</th>
+            <th>Aksi Admin</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in txs %}
+            <tr>
+              <td><a class="code-link" href="{{ url_for('tx_detail', code=t['code']) }}">{{ t['code'] }}</a></td>
+              <td>{{ t['creator_username'] }}</td>
+              <td>{{ t['account_type'] }} — {{ t['account_title'] }}</td>
+              <td>{{ t['amount'] | rp }}</td>
+              <td>{{ t['admin_fee'] | rp }}</td>
+              <td><strong>{{ t['status'] }}</strong></td>
+              <td>
+                <form method="POST" class="inline-form">
+                  <input type="hidden" name="action_type" value="tx_resolution" />
+                  <input type="hidden" name="tx_id" value="{{ t['id'] }}" />
+                  <select name="resolution">
+                    <option value="confirm_paid">Konfirmasi Dana Masuk (MENUNGGU_BAYAR &rarr; DANA_DITAHAN)</option>
+                    <option value="resolve_complete">Selesaikan Sengketa (&rarr; SELESAI)</option>
+                    <option value="back_to_escrow">Kembalikan ke Escrow (&rarr; DANA_DITAHAN)</option>
+                  </select>
+                  <button type="submit">Proses</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
 </body>
 </html>

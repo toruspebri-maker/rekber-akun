@@ -3,215 +3,250 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard · AUREUM ESCROW</title>
+  <title>Dashboard — Rekber Akun</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.15), transparent 40%),
-        radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.11), transparent 42%),
-        linear-gradient(165deg, #070b14 0%, #0d1322 55%, #090e1a 100%);
-      color: #f8fafc;
-      padding: 18px 16px 40px;
-      max-width: 820px;
-      margin-inline: auto;
-      min-height: 100vh;
-    }
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: rgba(18, 25, 43, 0.92);
-      backdrop-filter: blur(12px);
-      padding: 15px 18px;
-      border-radius: 16px;
-      margin-bottom: 16px;
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-    .brand-mini { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #f3d27a; font-weight: 700; }
-    .user-greet { font-size: 15px; margin-top: 2px; }
-    .top-actions { display: flex; gap: 12px; align-items: center; }
-    .admin-link {
-      color: #f3d27a; text-decoration: none; font-size: 12px; font-weight: 700;
-      padding: 7px 11px; border-radius: 999px;
-      background: rgba(243, 210, 122, 0.12); border: 1px solid rgba(243, 210, 122, 0.32);
-    }
-    .logout-link { color: #fca5a5; text-decoration: none; font-size: 12px; font-weight: 700; }
-    .card {
-      background: rgba(18, 25, 43, 0.92);
-      backdrop-filter: blur(12px);
-      padding: 20px 18px;
-      border-radius: 18px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      margin-bottom: 16px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
-    }
-    h3 { margin: 0 0 14px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
-    label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
-    input, select {
-      width: 100%;
-      padding: 11px 13px;
-      margin-bottom: 13px;
-      border-radius: 11px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(8, 13, 24, 0.88);
-      color: #f8fafc;
-      font-size: 14px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    input:focus, select:focus {
-      outline: none;
-      border-color: #e5be58;
-      box-shadow: 0 0 0 3px rgba(229, 190, 88, 0.16);
-    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #e2e8f0; }
+    nav { background: #1e293b; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; flex-wrap: wrap; gap: 10px; }
+    .brand { font-weight: 700; font-size: 18px; color: #38bdf8; }
+    .nav-right { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .nav-right a { color: #cbd5e1; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; background: #0f172a; }
+    .nav-right a:hover { color: #fff; background: #334155; }
+    .container { max-width: 1020px; margin: 24px auto; padding: 0 16px; }
+    .flash { padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+    .flash.success { background: #064e3b; color: #a7f3d0; border: 1px solid #10b981; }
+    .flash.error { background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    h2, h3 { margin-top: 0; color: #f8fafc; }
+    .wallet-box { background: #0f172a; border: 1px solid #0284c7; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    .wallet-balance { font-size: 24px; font-weight: 700; color: #38bdf8; margin: 4px 0; }
+    .qr-box { text-align: center; background: #0f172a; border: 1px dashed #475569; border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+    .qr-img { max-width: 210px; width: 100%; border-radius: 8px; display: block; margin: 8px auto; }
+    label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; margin-bottom: 14px; font-size: 14px; }
+    button { background: #0284c7; color: #fff; border: none; padding: 11px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; width: 100%; }
+    button:hover { background: #0369a1; }
+    .btn-green { background: #059669; }
+    .btn-green:hover { background: #047857; }
+    .btn-sm { width: auto; padding: 6px 12px; font-size: 12px; }
+    .fee-note { font-size: 12px; color: #94a3b8; background: #0f172a; padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; border-left: 3px solid #38bdf8; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #334155; }
+    th { color: #94a3b8; font-weight: 600; }
+    .badge { padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .b-wait { background: #78350f; color: #fde68a; }
+    .b-hold { background: #1e3a8a; color: #bfdbfe; }
+    .b-sent { background: #312e81; color: #c7d2fe; }
+    .b-done { background: #064e3b; color: #a7f3d0; }
+    .b-disp { background: #7f1d1d; color: #fecaca; }
+    a.code-link { color: #38bdf8; font-weight: 700; text-decoration: none; }
     .join-row { display: flex; gap: 8px; }
-    .join-row input { margin-bottom: 0; flex: 1; text-transform: uppercase; }
-    .join-row button {
-      width: auto; padding: 11px 18px;
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #06101c; box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
-    }
-    button {
-      background: linear-gradient(135deg, #f0cb69 0%, #c89728 100%);
-      color: #090d16;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      width: 100%;
-      box-shadow: 0 10px 24px rgba(200, 151, 40, 0.24);
-      transition: transform 0.15s ease, filter 0.2s ease;
-    }
-    button:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .note { font-size: 12px; color: #94a3b8; margin-top: -6px; margin-bottom: 14px; }
-    .tx-link { text-decoration: none; color: inherit; display: block; }
-    .tx {
-      background: rgba(9, 14, 26, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 11px;
-      font-size: 13px;
-      transition: border-color 0.2s ease, transform 0.15s ease;
-    }
-    .tx:hover { border-color: rgba(243, 210, 122, 0.55); transform: translateY(-1px); }
-    .tx-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 6px; }
-    .badge {
-      background: rgba(243, 210, 122, 0.14);
-      color: #f5d378;
-      border: 1px solid rgba(243, 210, 122, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .flash { padding: 11px 14px; border-radius: 12px; margin-bottom: 14px; font-size: 13px; }
-    .flash.error { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.45); color: #fca5a5; }
-    .flash.success { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    .join-row input { margin-bottom: 0; }
   </style>
 </head>
 <body>
-  <div class="top">
-    <div>
-      <div class="brand-mini">AUREUM ESCROW</div>
-      <div class="user-greet">Halo, <strong>{{ username }}</strong></div>
-    </div>
-    <div class="top-actions">
+  <nav>
+    <div class="brand">REKBER AKUN</div>
+    <div class="nav-right">
+      <span>Halo, <strong>{{ username }}</strong></span>
       {% if is_admin %}
-        <a class="admin-link" href="{{ url_for('admin_panel') }}">Panel Admin</a>
+        <a href="{{ url_for('admin_panel') }}">Panel Admin</a>
       {% endif %}
-      <a class="logout-link" href="{{ url_for('logout') }}">Keluar</a>
+      <a href="{{ url_for('logout') }}">Keluar</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="flash {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="grid">
+      <div class="card">
+        <h3>Saldo &amp; Isi Saldo DANA</h3>
+        <div class="wallet-box">
+          <div style="font-size: 12px; color: #94a3b8;">Saldo Tersedia di Akun</div>
+          <div class="wallet-balance">{{ balance | rp }}</div>
+          <div style="font-size: 12px; color: #94a3b8;">DANA Admin: <strong>{{ admin_dana_number }}</strong></div>
+        </div>
+
+        {% if qr_image_url %}
+          <div class="qr-box">
+            <div style="font-size: 12px; color: #cbd5e1; font-weight: 600;">Scan QR DANA untuk Isi Saldo</div>
+            <img class="qr-img" src="{{ qr_image_url }}" alt="QR DANA Admin" />
+            <div style="font-size: 11px; color: #94a3b8;">Setelah transfer, ajukan konfirmasi saldo di bawah lalu unggah bukti bayar.</div>
+          </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="form_type" value="request_topup" />
+          <label>Nominal Isi Saldo (Rp, min {{ min_tx_amount | rp }})</label>
+          <input type="number" name="topup_amount" min="{{ min_tx_amount }}" step="500" placeholder="Contoh: 250000" required />
+
+          <label>Bukti Transfer DANA (Opsional)</label>
+          <input type="file" name="topup_proof" accept=".png,.jpg,.jpeg,.webp" />
+
+          <label>Catatan Pengirim / Nama Akun DANA</label>
+          <input type="text" name="topup_notes" placeholder="Contoh: Transfer dari DANA 0812xxxx" />
+
+          <button class="btn-green" type="submit">Ajukan Konfirmasi Isi Saldo</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Buat Room Rekber Baru</h3>
+        <form method="POST">
+          <input type="hidden" name="form_type" value="create_tx" />
+          <label>Peran Anda</label>
+          <select name="role_in_deal">
+            <option value="BUYER">Pembeli (Dana ditahan di sistem sampai akun diterima)</option>
+            <option value="SELLER">Penjual (Serahkan akun setelah dana ditahan di sistem)</option>
+          </select>
+
+          <label>Kontak Lawan Transaksi (WA / Username / Telegram)</label>
+          <input type="text" name="counterparty_contact" placeholder="Contoh: WA 081234567890" required />
+
+          <label>Jenis Akun</label>
+          <select name="account_type">
+            <option value="Akun FB">Akun FB</option>
+            <option value="Akun TikTok">Akun TikTok</option>
+            <option value="Akun Instagram">Akun Instagram</option>
+            <option value="Akun Game">Akun Game</option>
+            <option value="Akun Lainnya">Akun Lainnya</option>
+          </select>
+
+          <label>Judul / Detail Singkat Akun</label>
+          <input type="text" name="account_title" placeholder="Contoh: Akun FB 15rb followers niche edukasi" required />
+
+          <label>Nominal Transaksi / Harga Akun (Rp)</label>
+          <input type="number" id="amountInput" name="amount" min="{{ min_tx_amount }}" step="500" placeholder="Contoh: 200000" required oninput="updateFeePreview()" />
+
+          <div class="fee-note" id="feePreview">
+            Biaya admin <strong>{{ fee_percent }}%</strong> (min. <strong>{{ min_fee | rp }}</strong>).<br />
+            Estimasi biaya admin: <strong>Rp0</strong> &bull; Total bayar pembeli: <strong>Rp0</strong>
+          </div>
+
+          <button type="submit">Buat Room Rekber</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Masuk ke Room Pakai Kode Transaksi</h3>
+      <form method="POST" class="join-row">
+        <input type="hidden" name="form_type" value="join_code" />
+        <input type="text" name="search_code" placeholder="Masukkan kode misal: RKB-1A2B3C" required />
+        <button type="submit" class="btn-sm">Buka Room</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Riwayat Pengajuan Isi Saldo</h3>
+      {% if topups %}
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nominal</th>
+              <th>Catatan</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for tp in topups %}
+              <tr>
+                <td>#{{ tp['id'] }}</td>
+                <td><strong>{{ tp['amount'] | rp }}</strong></td>
+                <td>{{ tp['notes'] }}</td>
+                <td>
+                  {% if tp['status'] == 'MENUNGGU_KONFIRMASI' %}
+                    <span class="badge b-wait">MENUNGGU KONFIRMASI</span>
+                  {% elif tp['status'] == 'DISETUJUI' %}
+                    <span class="badge b-done">DISETUJUI</span>
+                  {% else %}
+                    <span class="badge b-disp">DITOLAK</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p style="color:#94a3b8; font-size:14px;">Belum ada riwayat pengajuan isi saldo.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h3>Daftar Transaksi Anda</h3>
+      {% if txs %}
+        <table>
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Akun</th>
+              <th>Peran</th>
+              <th>Pokok</th>
+              <th>Fee Admin</th>
+              <th>Total Bayar</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in txs %}
+              <tr>
+                <td><a class="code-link" href="{{ url_for('tx_detail', code=t['code']) }}">{{ t['code'] }}</a></td>
+                <td>{{ t['account_type'] }} — {{ t['account_title'] }}</td>
+                <td>{{ 'Pembeli' if t['role_in_deal'] == 'BUYER' else 'Penjual' }}</td>
+                <td>{{ t['amount'] | rp }}</td>
+                <td>{{ t['admin_fee'] | rp }}</td>
+                <td><strong>{{ t['total_pay'] | rp }}</strong></td>
+                <td>
+                  {% if t['status'] == 'MENUNGGU_BAYAR' %}
+                    <span class="badge b-wait">MENUNGGU BAYAR</span>
+                  {% elif t['status'] == 'DANA_DITAHAN' %}
+                    <span class="badge b-hold">DANA DITAHAN</span>
+                  {% elif t['status'] == 'AKUN_DISERAHKAN' %}
+                    <span class="badge b-sent">AKUN DISERAHKAN</span>
+                  {% elif t['status'] == 'SELESAI' %}
+                    <span class="badge b-done">SELESAI</span>
+                  {% else %}
+                    <span class="badge b-disp">SENGKETA</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p style="color:#94a3b8; font-size:14px;">Belum ada transaksi. Buat room rekber baru di atas.</p>
+      {% endif %}
     </div>
   </div>
 
-  {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-      {% for cat, msg in messages %}
-        <div class="flash {{ cat }}">{{ msg }}</div>
-      {% endfor %}
-    {% endif %}
-  {% endwith %}
-
-  <div class="card">
-    <h3>Buka Room Rekber via Kode</h3>
-    <form method="POST" class="join-row">
-      <input type="hidden" name="form_type" value="join_code" />
-      <input type="text" name="search_code" required placeholder="Masukkan kode (misal: RKB-476BCC)" />
-      <button type="submit">Buka Room</button>
-    </form>
-  </div>
-
-  <div class="card">
-    <h3>Buat Transaksi Rekber Baru</h3>
-    <form method="POST">
-      <input type="hidden" name="form_type" value="create_tx" />
-      <label>Peran Anda</label>
-      <select name="role_in_deal">
-        <option value="BUYER">Pembeli (Ingin beli akun)</option>
-        <option value="SELLER">Penjual (Ingin jual akun)</option>
-      </select>
-
-      <label>Kontak Lawan Transaksi (WA / Username / Link Profil)</label>
-      <input type="text" name="counterparty_contact" required placeholder="Contoh: wa.me/628xxxx atau @username" />
-
-      <label>Jenis Akun</label>
-      <select name="account_type">
-        <option value="Akun FB">Akun FB</option>
-        <option value="Halaman / Fanspage FB">Halaman / Fanspage FB</option>
-        <option value="Akun TikTok / IG">Akun TikTok / IG</option>
-        <option value="Akun Game">Akun Game</option>
-        <option value="Aset Digital Lainnya">Aset Digital Lainnya</option>
-      </select>
-
-      <label>Judul / Ringkasan Akun</label>
-      <input type="text" name="account_title" required placeholder="Contoh: Akun FB Pro 15K followers aktif" />
-
-      <label>Kanal Pembayaran Otomatis</label>
-      <select name="payment_method">
-        {% for m in wallet_methods %}
-          <option value="{{ m }}">{{ m }}</option>
-        {% endfor %}
-      </select>
-
-      <label>Nominal Harga Akun (Rp)</label>
-      <input type="number" name="amount" min="10000" step="500" required placeholder="Contoh: 250000" />
-      <div class="note">Biaya layanan platform: {{ fee_percent }}% (minimum {{ min_fee | rp }}).</div>
-
-      <button type="submit">Buat Room & Kode Rekber</button>
-    </form>
-  </div>
-
-  <div class="card">
-    <h3>Daftar Transaksi Anda</h3>
-    {% if not txs %}
-      <p class="note" style="margin-top:0;">Belum ada transaksi rekber yang dibuat.</p>
-    {% else %}
-      {% for t in txs %}
-        <a class="tx-link" href="{{ url_for('tx_detail', code=t['code']) }}">
-          <div class="tx">
-            <div class="tx-head">
-              <span>{{ t['code'] }} · {{ t['account_type'] }}</span>
-              <span class="badge">{{ t['status'] }}</span>
-            </div>
-            <div>{{ t['account_title'] }}</div>
-            <div style="margin-top:7px; color:#cbd5e1;">
-              Harga: <strong>{{ t['amount'] | rp }}</strong> ·
-              Fee Admin: <strong>{{ t['admin_fee'] | rp }}</strong> ·
-              Total: <strong>{{ t['total_pay'] | rp }}</strong>
-            </div>
-            <div style="margin-top:5px; color:#94a3b8; font-size:12px;">
-              Kanal: {{ t['payment_method'] }} · Lawan: {{ t['counterparty_contact'] }} · Masuk room ➔
-            </div>
-          </div>
-        </a>
-      {% endfor %}
-    {% endif %}
-  </div>
+  <script>
+    const FEE_RATE = 0.05;
+    const MIN_FEE = {{ min_fee }};
+    function fmt(n) {
+      return "Rp" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+    function updateFeePreview() {
+      const val = parseInt(document.getElementById("amountInput").value || "0", 10);
+      if (!val || val <= 0) {
+        document.getElementById("feePreview").innerHTML =
+          'Biaya admin <strong>5%</strong> (min. <strong>' + fmt(MIN_FEE) + '</strong>).<br />Estimasi biaya admin: <strong>Rp0</strong> &bull; Total bayar pembeli: <strong>Rp0</strong>';
+        return;
+      }
+      const fee = Math.max(MIN_FEE, Math.round(val * FEE_RATE));
+      const total = val + fee;
+      document.getElementById("feePreview").innerHTML =
+        'Biaya admin <strong>5%</strong> (min. <strong>' + fmt(MIN_FEE) + '</strong>).<br />Estimasi biaya admin: <strong>' + fmt(fee) + '</strong> &bull; Total bayar pembeli: <strong>' + fmt(total) + '</strong>';
+    }
+  </script>
 </body>
 </html>

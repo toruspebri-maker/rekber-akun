@@ -3,206 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ tx['code'] }} · AUREUM ESCROW</title>
+  <title>Transaksi {{ tx['code'] }} — Rekber Akun</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.15), transparent 40%),
-        radial-gradient(circle at 88% 20%, rgba(56, 189, 248, 0.11), transparent 42%),
-        linear-gradient(165deg, #070b14 0%, #0d1322 55%, #090e1a 100%);
-      color: #f8fafc;
-      padding: 18px 16px 40px;
-      max-width: 760px;
-      margin-inline: auto;
-      min-height: 100vh;
-    }
-    .back { display: inline-block; margin-bottom: 14px; color: #f3d27a; text-decoration: none; font-size: 13px; font-weight: 700; }
-    .card {
-      background: rgba(18, 25, 43, 0.92);
-      backdrop-filter: blur(12px);
-      padding: 20px 18px;
-      border-radius: 18px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      margin-bottom: 14px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
-    }
-    .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .badge {
-      background: rgba(243, 210, 122, 0.14);
-      color: #f5d378;
-      border: 1px solid rgba(243, 210, 122, 0.38);
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-    .row { font-size: 13px; color: #cbd5e1; margin-bottom: 7px; line-height: 1.45; }
-    .sub-note { font-size: 12px; color: #94a3b8; margin-bottom: 10px; line-height: 1.5; }
-    .auto-box {
-      background: rgba(9, 14, 26, 0.88);
-      border: 1px solid rgba(243, 210, 122, 0.28);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13px;
-      margin-bottom: 12px;
-      color: #e2e8f0;
-      line-height: 1.55;
-    }
-    .checklist {
-      background: rgba(245, 158, 11, 0.11);
-      border: 1px solid rgba(245, 158, 11, 0.38);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12px;
-      color: #fde68a;
-      margin-bottom: 14px;
-    }
-    .checklist ul { margin: 6px 0 0 18px; padding: 0; line-height: 1.55; }
-    input[type="file"], select, textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 11px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(8, 13, 24, 0.88);
-      color: #f8fafc;
-      font-size: 13px;
-      margin-bottom: 10px;
-    }
-    textarea { min-height: 78px; }
-    button {
-      width: 100%;
-      padding: 12px 15px;
-      border: none;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      margin-bottom: 8px;
-      transition: transform 0.15s ease, filter 0.2s ease;
-    }
-    button:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .btn-gold { background: linear-gradient(135deg, #f0cb69 0%, #c89728 100%); color: #090d16; }
-    .btn-green { background: linear-gradient(135deg, #34d399 0%, #059669 100%); color: #05130d; }
-    .btn-amber { background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%); color: #160e03; }
-    .btn-red { background: linear-gradient(135deg, #f87171 0%, #dc2626 100%); color: #fff; }
-    .box-note {
-      background: rgba(9, 14, 26, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      padding: 11px 13px;
-      border-radius: 11px;
-      font-size: 13px;
-      white-space: pre-wrap;
-      margin-top: 8px;
-    }
-    img.proof { max-width: 100%; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.22); margin-top: 8px; }
-    .flash { padding: 11px 14px; border-radius: 12px; margin-bottom: 14px; font-size: 13px; }
-    .flash.error { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(248, 113, 113, 0.45); color: #fca5a5; }
-    .flash.success { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #e2e8f0; }
+    nav { background: #1e293b; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
+    .brand { font-weight: 700; font-size: 18px; color: #38bdf8; }
+    nav a { color: #cbd5e1; text-decoration: none; font-size: 14px; padding: 6px 10px; border-radius: 6px; background: #0f172a; }
+    .container { max-width: 820px; margin: 24px auto; padding: 0 16px; }
+    .flash { padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+    .flash.success { background: #064e3b; color: #a7f3d0; border: 1px solid #10b981; }
+    .flash.error { background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #334155; font-size: 14px; gap: 12px; }
+    .row:last-child { border-bottom: none; }
+    .label { color: #94a3b8; }
+    label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 6px; margin-top: 10px; }
+    input, textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; }
+    textarea { min-height: 80px; }
+    button { margin-top: 12px; background: #0284c7; color: #fff; border: none; padding: 11px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; width: 100%; }
+    button:hover { background: #0369a1; }
+    .btn-green { background: #059669; }
+    .btn-green:hover { background: #047857; }
+    .btn-red { background: #dc2626; }
+    .btn-red:hover { background: #b91c1c; }
+    .box-info { background: #0f172a; border: 1px solid #0284c7; border-radius: 10px; padding: 14px; margin-top: 12px; font-size: 13px; }
+    .box-warn { background: #451a03; border: 1px solid #f59e0b; border-radius: 10px; padding: 14px; margin-top: 12px; font-size: 13px; color: #fde68a; }
+    .qr-img { max-width: 220px; width: 100%; border-radius: 8px; display: block; margin: 10px auto; }
+    img.proof { max-width: 100%; border-radius: 8px; margin-top: 10px; border: 1px solid #475569; }
   </style>
 </head>
 <body>
-  <a class="back" href="{{ url_for('dashboard') }}">← Kembali ke Dashboard</a>
+  <nav>
+    <div class="brand">ROOM {{ tx['code'] }}</div>
+    <a href="{{ url_for('dashboard') }}">&larr; Kembali ke Dashboard</a>
+  </nav>
 
-  {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-      {% for cat, msg in messages %}
-        <div class="flash {{ cat }}">{{ msg }}</div>
-      {% endfor %}
-    {% endif %}
-  {% endwith %}
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="flash {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
 
-  <div class="card">
-    <div class="head">
-      <h2 style="margin:0; font-size:19px;">Room {{ tx['code'] }}</h2>
-      <span class="badge">{{ tx['status'] }}</span>
-    </div>
-    <div class="row"><strong>Dibuat oleh:</strong> {{ tx['creator_username'] }} ({{ tx['role_in_deal'] }})</div>
-    <div class="row"><strong>Jenis & Judul:</strong> {{ tx['account_type'] }} — {{ tx['account_title'] }}</div>
-    <div class="row"><strong>Kontak Lawan:</strong> {{ tx['counterparty_contact'] }}</div>
-    <div class="row"><strong>Nominal Akun:</strong> {{ tx['amount'] | rp }}</div>
-    <div class="row"><strong>Biaya Admin Platform:</strong> {{ tx['admin_fee'] | rp }} (Tujuan DANA Admin: <strong>{{ admin_dana_number }}</strong>)</div>
-    <div class="row"><strong>Total Pembayaran Pembeli:</strong> <strong>{{ tx['total_pay'] | rp }}</strong></div>
-    <div class="row"><strong>Dana Hak Penjual (setelah selesai):</strong> {{ seller_payout | rp }}</div>
-    <div class="row"><strong>Kanal Pembayaran:</strong> {{ tx['payment_method'] }}</div>
-    {% if tx['payment_ref'] %}
-      <div class="row"><strong>Referensi Tagihan Otomatis:</strong> {{ tx['payment_ref'] }}</div>
-    {% endif %}
-  </div>
-
-  <div class="card">
-    <h3 style="margin:0 0 8px; font-size:15px;">Pembayaran Otomatis ({{ payment_provider }})</h3>
-    <div class="auto-box">
-      Status dana ditahan diperbarui otomatis melalui <strong>webhook terverifikasi</strong> (<code>/webhook/payment</code>) saat pembayaran terkonfirmasi.<br/>
-      Total tagihan: <strong>{{ tx['total_pay'] | rp }}</strong> · Kode transaksi: <strong>{{ tx['code'] }}</strong>
+    <div class="card">
+      <h2 style="margin-top:0;">{{ tx['account_type'] }} — {{ tx['account_title'] }}</h2>
+      <div class="row"><span class="label">Kode Transaksi</span><strong>{{ tx['code'] }}</strong></div>
+      <div class="row"><span class="label">Dibuat Oleh</span><span>{{ tx['creator_username'] }} ({{ 'Pembeli' if tx['role_in_deal'] == 'BUYER' else 'Penjual' }})</span></div>
+      <div class="row"><span class="label">Kontak Lawan</span><span>{{ tx['counterparty_contact'] }}</span></div>
+      <div class="row"><span class="label">Dana Pokok (Ditahan Sistem)</span><span>{{ tx['amount'] | rp }}</span></div>
+      <div class="row"><span class="label">Fee Admin (Masuk Dasbor Admin)</span><span>{{ tx['admin_fee'] | rp }}</span></div>
+      <div class="row"><span class="label">Total Wajib Dibayar</span><strong>{{ tx['total_pay'] | rp }}</strong></div>
+      <div class="row"><span class="label">Saldo Akun Anda Saat Ini</span><strong>{{ user_balance | rp }}</strong></div>
+      <div class="row"><span class="label">Status</span><strong>{{ tx['status'] }}</strong></div>
+      {% if tx['payment_ref'] %}
+        <div class="row"><span class="label">Referensi Pembayaran</span><span>{{ tx['payment_ref'] }}</span></div>
+      {% endif %}
     </div>
 
     {% if tx['status'] == 'MENUNGGU_BAYAR' %}
-      <form method="POST">
-        <input type="hidden" name="action" value="generate_auto_payment" />
-        <label class="sub-note">Pilih Kanal Pembayaran Otomatis:</label>
-        <select name="payment_method">
-          {% for m in wallet_methods %}
-            <option value="{{ m }}" {% if m == tx['payment_method'] %}selected{% endif %}>{{ m }}</option>
-          {% endfor %}
-        </select>
-        <button class="btn-gold" type="submit">Aktifkan / Buat Tagihan Otomatis</button>
-      </form>
-    {% endif %}
-  </div>
+      <div class="card">
+        <h3>Pembayaran Rekber via Saldo DANA</h3>
+        <div class="box-info">
+          <div><strong>Rincian Pemotongan Saat Bayar:</strong></div>
+          <div>&bull; Fee admin <strong>{{ tx['admin_fee'] | rp }}</strong> langsung masuk ke dasbor admin.</div>
+          <div>&bull; Dana pokok <strong>{{ tx['amount'] | rp }}</strong> ditahan di sistem hingga transaksi selesai.</div>
+          <div style="margin-top:6px;">DANA Admin: <strong>{{ admin_dana_number }}</strong></div>
+          {% if qr_image_url %}
+            <img class="qr-img" src="{{ qr_image_url }}" alt="QR DANA Admin" />
+          {% endif %}
+        </div>
 
-  <div class="card">
-    <h3 style="margin:0 0 10px; font-size:15px;">Serah Terima Akun & Penyelesaian</h3>
+        {% if user_balance < tx['total_pay'] %}
+          <div class="box-warn">
+            <strong>Saldo Anda tidak cukup!</strong> Saldo saat ini <strong>{{ user_balance | rp }}</strong>, sedangkan total bayar (termasuk fee admin {{ tx['admin_fee'] | rp }}) adalah <strong>{{ tx['total_pay'] | rp }}</strong>. Silakan isi saldo terlebih dahulu di Dashboard.
+          </div>
+        {% endif %}
 
-    <div class="checklist">
-      <strong>Checklist Keamanan Sebelum Selesai:</strong>
-      <ul>
-        <li>Email pemulihan & nomor HP lama sudah diganti ke milik pembeli.</li>
-        <li>Autentikasi dua faktor (2FA) lama sudah dilepas / dialihkan.</li>
-        <li>Sesi perangkat lama sudah dikeluarkan (logout dari semua perangkat).</li>
-      </ul>
-    </div>
-
-    {% if tx['status'] in ['DANA_DITAHAN', 'AKUN_DISERAHKAN'] %}
-      <form method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="action" value="submit_handover" />
-        <textarea name="handover_notes" placeholder="Catatan serah terima akun (contoh: email & nomor pemulihan sudah dilepas, 2FA siap dialihkan)"></textarea>
-        <label class="sub-note">Bukti Screenshot Serah Terima / Pengamanan Akun (opsional):</label>
-        <input type="file" name="handover_proof" accept=".png,.jpg,.jpeg,.webp" />
-        <button class="btn-amber" type="submit">Catat Serah Terima Akun</button>
-      </form>
+        <form method="POST">
+          <input type="hidden" name="action" value="pay_with_balance" />
+          <button class="btn-green" type="submit">Bayar Sekarang dengan Saldo ({{ tx['total_pay'] | rp }})</button>
+        </form>
+      </div>
     {% endif %}
 
-    {% if tx['handover_notes'] %}
-      <div class="row"><strong>Catatan Serah Terima:</strong></div>
-      <div class="box-note">{{ tx['handover_notes'] }}</div>
+    {% if tx['status'] in ('DANA_DITAHAN', 'AKUN_DISERAHKAN') %}
+      <div class="card">
+        <h3>Serah Terima Akun &amp; Konfirmasi</h3>
+        <form method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="action" value="submit_handover" />
+          <label>Catatan Serah Terima Akun (Email, Sandi/2FA, Data Pemulihan)</label>
+          <textarea name="handover_notes" placeholder="Tulis detail penyerahan akun secara jelas..." required>{{ tx['handover_notes'] }}</textarea>
+          <label>Bukti Serah Terima (Opsional)</label>
+          <input type="file" name="handover_proof" accept=".png,.jpg,.jpeg,.webp" />
+          <button type="submit">Simpan Catatan Serah Terima</button>
+        </form>
+        {% if tx['handover_proof'] %}
+          <img class="proof" src="{{ url_for('uploaded_file', filename=tx['handover_proof']) }}" alt="Bukti Serah Terima" />
+        {% endif %}
+
+        <form method="POST">
+          <input type="hidden" name="action" value="confirm_complete" />
+          <button class="btn-green" type="submit">Konfirmasi Akun Diterima &amp; Selesaikan ({{ seller_payout | rp }})</button>
+        </form>
+
+        <form method="POST">
+          <input type="hidden" name="action" value="raise_dispute" />
+          <label>Alasan Sengketa (Jika Bermasalah)</label>
+          <textarea name="dispute_reason" placeholder="Jelaskan kendala transaksi jika ingin mengajukan sengketa...">{{ tx['dispute_reason'] }}</textarea>
+          <button class="btn-red" type="submit">Ajukan Sengketa</button>
+        </form>
+      </div>
     {% endif %}
 
-    {% if tx['handover_proof'] %}
-      <div class="row" style="margin-top:8px;"><strong>Bukti Serah Terima:</strong></div>
-      <img class="proof" src="{{ url_for('uploaded_file', filename=tx['handover_proof']) }}" alt="Bukti Serah Terima" />
-    {% endif %}
-
-    {% if tx['status'] in ['DANA_DITAHAN', 'AKUN_DISERAHKAN'] %}
-      <form method="POST" style="margin-top:10px;">
-        <input type="hidden" name="action" value="confirm_complete" />
-        <button class="btn-green" type="submit">Konfirmasi Akun Diterima & Selesaikan Transaksi</button>
-      </form>
-    {% endif %}
-
-    {% if tx['status'] != 'SELESAI' %}
-      <form method="POST" style="margin-top:10px;">
-        <input type="hidden" name="action" value="raise_dispute" />
-        <textarea name="dispute_reason" placeholder="Jika ada kendala (misal akun bermasalah / belum sesuai), tulis alasan sengketa di sini..."></textarea>
-        <button class="btn-red" type="submit">Ajukan Sengketa (Dispute)</button>
-      </form>
-    {% endif %}
-
-    {% if tx['dispute_reason'] %}
-      <div class="row" style="margin-top:8px;"><strong>Alasan Sengketa:</strong></div>
-      <div class="box-note">{{ tx['dispute_reason'] }}</div>
+    {% if tx['status'] in ('SELESAI', 'SENGKETA') %}
+      <div class="card">
+        <h3>Ringkasan Akhir Transaksi</h3>
+        <p style="font-size:14px; color:#cbd5e1;">Status akhir: <strong>{{ tx['status'] }}</strong>.</p>
+        {% if tx['handover_notes'] %}
+          <p style="font-size:13px; color:#94a3b8;"><strong>Catatan Serah Terima:</strong> {{ tx['handover_notes'] }}</p>
+        {% endif %}
+        {% if tx['dispute_reason'] %}
+          <p style="font-size:13px; color:#fca5a5;"><strong>Alasan Sengketa:</strong> {{ tx['dispute_reason'] }}</p>
+        {% endif %}
+      </div>
     {% endif %}
   </div>
 </body>
